@@ -1,0 +1,6 @@
+# 帧查 更新清单 —— 程序启动时读这个文件
+version=2.0.4
+file=framecha_update_2.0.4.zip
+md5=85b882ff9fe10ab73e42655d6e6b8c59
+size=114142
+notes=新增在线自更新：启动时检查新版，一键升级，失败自动回滚
