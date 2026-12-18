@@ -1,6 +1,6 @@
 # 帧查 更新清单 —— 程序启动时读这个文件
-version=2.0.7
-file=framecha_update_2.0.7.zip
-md5=608c19c16c191e94be9cc158819c0995
-size=130793
-notes=新增内置 ffmpeg 兜底：OpenCV 怎么都解不了的视频，自动用 ffmpeg 抽帧（框选）或转成通用 H.264 再分析\nOpenCV 读不出时依次换解码后端 FFMPEG→MSMF→DSHOW，再把原视频复制到英文临时目录重试\n仍不行时日志写明每种后端结果、编码 fourcc、分辨率、帧数；启动日志第一行打 帧查/Python/OpenCV 版本\n缺 ffmpeg.exe 也能跑（只是少一道兜底），把 ffmpeg.exe 放到 app 目录即自动启用
+version=2.0.8
+file=framecha_update_2.0.8.zip
+md5=628ecb17fcc855f48af331cb9254a909
+size=130128
+notes=新增海康 IMKH 封装支持：NVR 导出、后缀 mp4 但以 IMKH 开头的文件，自动跳过专有文件头后读取（框选、批量分析都能用）\n仍然不含 ffmpeg；普通视频走原来的多后端读取（FFMPEG→MSMF→DSHOW）与中文路径处理\nIMKH 文件读完自动清理临时 .mpg；找不到 MPEG-PS 数据起点时日志会写明原因\n启动日志第一行仍打印 帧查/Python/OpenCV 版本，运行日志落盘 output\\运行日志.txt
