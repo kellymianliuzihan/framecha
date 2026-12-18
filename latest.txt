@@ -1,6 +1,6 @@
 # 帧查 更新清单 —— 程序启动时读这个文件
-version=2.0.8
-file=framecha_update_2.0.8.zip
-md5=628ecb17fcc855f48af331cb9254a909
-size=130128
-notes=新增海康 IMKH 封装支持：NVR 导出、后缀 mp4 但以 IMKH 开头的文件，自动跳过专有文件头后读取（框选、批量分析都能用）\n仍然不含 ffmpeg；普通视频走原来的多后端读取（FFMPEG→MSMF→DSHOW）与中文路径处理\nIMKH 文件读完自动清理临时 .mpg；找不到 MPEG-PS 数据起点时日志会写明原因\n启动日志第一行仍打印 帧查/Python/OpenCV 版本，运行日志落盘 output\\运行日志.txt
+version=2.0.9
+file=framecha_update_2.0.9.zip
+md5=9ad84cd20c945ba751a92b850e34e1a6
+size=131726
+notes=非标准封装自动剥头：不再只认海康 IMKH，按结构识别 MPEG-PS / MPEG-TS / MP4 / AVI / MKV / FLV 及裸 H.264·H.265，大华、天地伟业、小厂 NVR 的私有头文件也能读\n仅在原路径打不开或读不出帧时才剥头，是否真能读由「真读出一帧」把关，随机数据不会误判\n临时文件读完自动清理；日志会写「检测到非标准封装（XXX），跳过 N 字节专有文件头…」\n仍然不含 ffmpeg；普通视频走原来的多后端读取（FFMPEG→MSMF→DSHOW）与中文路径处理
